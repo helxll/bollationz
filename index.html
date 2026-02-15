@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bilal Valentine</title>
+
+<style>
+body {
+  margin:0;
+  background:black;
+  color:#ff8ad6;
+  font-family:Courier New, monospace;
+  text-align:center;
+  overflow:hidden;
+}
+
+.hidden { display:none; }
+
+#loading {
+  position:fixed;
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  font-size:22px;
+}
+
+.pixel-box {
+  border:3px solid #ff4fc3;
+  padding:20px;
+  margin:20px auto;
+  width:85%;
+  transition:0.3s;
+}
+
+button {
+  background:#ff4fc3;
+  border:none;
+  padding:12px 25px;
+  margin:15px;
+  font-size:16px;
+  cursor:pointer;
+  color:white;
+}
+
+.heart {
+  position:fixed;
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform:translateY(100vh); opacity:1; }
+  to { transform:translateY(-10vh); opacity:0; }
+}
+
+.pet { font-size:55px; cursor:pointer; }
+.pet-name { font-size:14px; margin-top:-5px; }
+
+#hugButton {
+  background:#ff4fc3;
+  padding:15px;
+  display:inline-block;
+  margin-top:20px;
+  user-select:none;
+}
+
+.hugGlow { box-shadow:0 0 30px #ff4fc3; }
+
+.screenHug {
+  animation:hugWrap 1s ease forwards;
+}
+
+@keyframes hugWrap {
+  0%{background:black;}
+  50%{background:#2b001f;}
+  100%{background:black;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+  <div>🐱</div>
+  <div>Lucy</div>
+  <div>🐶</div>
+  <div>Cloo</div>
+  <div style="margin-top:15px;">Loading Puppy Eyes for Bilal...</div>
+</div>
+
+<div id="game" class="hidden">
+  <h1>BILAL: LONG DISTANCE MODE</h1>
+
+  <div class="pixel-box" id="content">
+    <button id="startBtn">Start</button>
+  </div>
+
+  <div>
+    <div class="pet" id="lucy">🐱</div>
+    <div class="pet-name">Lucy</div>
+
+    <div class="pet" id="cloo">🐶</div>
+    <div class="pet-name">Cloo</div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+  let stage = 0;
+  let lucyClicks = 0;
+  let hugTimer;
+
+  const loading = document.getElementById("loading");
+  const game = document.getElementById("game");
+  const content = document.getElementById("content");
+  const startBtn = document.getElementById("startBtn");
+  const lucy = document.getElementById("lucy");
+  const cloo = document.getElementById("cloo");
+
+  // Remove loading after 2s
+  setTimeout(function(){
+    loading.style.display = "none";
+    game.classList.remove("hidden");
+  }, 2000);
+
+  // Floating hearts
+  setInterval(function(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.innerHTML = "💖";
+    document.body.appendChild(heart);
+    setTimeout(function(){ heart.remove(); }, 6000);
+  }, 900);
+
+  function nextStage(){
+    stage++;
+
+    if(stage === 1){
+      content.innerHTML = `
+        <p>you’re so far but always on my mind</p>
+        <button id="next1">Next</button>
+      `;
+      document.getElementById("next1").onclick = nextStage;
+    }
+
+    else if(stage === 2){
+      content.innerHTML = `
+        <p>congrats you’re the dumbest but I love you the mostest</p>
+        <button id="next2">Next</button>
+      `;
+      document.getElementById("next2").onclick = nextStage;
+    }
+
+    else if(stage === 3){
+      content.innerHTML = `
+        <p>oop, where’s your waist????</p>
+        <button id="next3">Next</button>
+      `;
+      document.getElementById("next3").onclick = nextStage;
+    }
+
+    else if(stage === 4){
+      content.innerHTML = `
+        <h2>Happy Valentine’s habibi</h2>
+        <div id="hugButton">Press & Hold for Hug</div>
+      `;
+
+      const hugButton = document.getElementById("hugButton");
+
+      hugButton.onmousedown = startHug;
+      hugButton.ontouchstart = startHug;
+      hugButton.onmouseup = endHug;
+      hugButton.onmouseleave = endHug;
+      hugButton.ontouchend = endHug;
+    }
+  }
+
+  function startHug(){
+    content.classList.add("hugGlow");
+    document.body.classList.add("screenHug");
+    cloo.style.transform = "rotate(10deg)";
+
+    hugTimer = setTimeout(function(){
+      content.innerHTML = `
+        <h2>💖💖💖</h2>
+        <p>you’re so far but always on my mind</p>
+      `;
+    }, 1500);
+  }
+
+  function endHug(){
+    clearTimeout(hugTimer);
+    content.classList.remove("hugGlow");
+    document.body.classList.remove("screenHug");
+    cloo.style.transform = "rotate(0deg)";
+  }
+
+  startBtn.onclick = nextStage;
+
+  lucy.onclick = function(){
+    lucyClicks++;
+    if(lucyClicks >= 5){
+      content.innerHTML = `
+        <p>congrats you’re the dumbest but I love you the mostest</p>
+      `;
+    }
+  };
+
+});
+</script>
+
+</body>
+</html>
